@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0B0B0F">
+
+  <title data-i18n="meta.title">Nahrul Mubarok (arrruloo) | Portofolio</title>
+  <meta name="description" content="Portofolio Nahrul Mubarok (arrruloo), Web Developer, UI/UX Designer, Graphic Designer, dan Photographer. Hubungi lewat WhatsApp atau email." data-i18n-attr="content:meta.description">
+
+  <!-- Open Graph and Twitter. og:url and og:image need the final domain and a 1200x630 image. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="arrruloo">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Nahrul Mubarok (arrruloo) | Portofolio" data-i18n-attr="content:meta.title">
+  <meta property="og:description" content="Portofolio Nahrul Mubarok (arrruloo), Web Developer, UI/UX Designer, Graphic Designer, dan Photographer. Hubungi lewat WhatsApp atau email." data-i18n-attr="content:meta.description">
+  <meta property="og:url" content="[NEEDS INPUT: domain]">
+  <meta property="og:image" content="[NEEDS INPUT: absolute URL of og-image 1200x630]">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nahrul Mubarok (arrruloo) | Portofolio" data-i18n-attr="content:meta.title">
+  <meta name="twitter:description" content="Portofolio Nahrul Mubarok (arrruloo), Web Developer, UI/UX Designer, Graphic Designer, dan Photographer. Hubungi lewat WhatsApp atau email." data-i18n-attr="content:meta.description">
+
+  <!-- Inline SVG favicon so there is no extra request and no 404. -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B0B0F'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23E8B64C'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <script>
+    // Apply the saved theme before first paint to avoid a flash. Storage key must match js/theme-cord.js.
+    (function () {
+      var theme = 'dark';
+      try {
+        var saved = localStorage.getItem('arrruloo-theme');
+        if (saved === 'light' || saved === 'dark') theme = saved;
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip.link">Lewati ke konten utama</a>
+
+  <!-- Static paper grain, very low opacity. Drawn in CSS. -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="site-header" id="site-header">
+    <nav class="nav" data-i18n-attr="aria-label:nav.primary" aria-label="Navigasi utama">
+   <a class="nav__brand" href="#home" data-i18n-attr="aria-label:nav.brand" aria-label="NH Project, kembali ke beranda"><img class="nav__logo" src="assets/img/logo.png" width="W" height="H" alt="NH Project"></a>
+
+      <div class="nav__menu" id="nav-menu">
+        <ul class="nav__links">
+          <li><a href="#home" data-i18n="nav.home">Beranda</a></li>
+          <li><a href="#about" data-i18n="nav.about">Tentang</a></li>
+          <li><a href="#skills" data-i18n="nav.skills">Keahlian</a></li>
+          <li><a href="#services" data-i18n="nav.services">Layanan</a></li>
+          <li><a href="#story" data-i18n="nav.story">Cerita</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Kontak</a></li>
+        </ul>
+
+        <div class="nav__meta">
+          <p class="clock">
+            <span class="sr-only" data-i18n="clock.label">Waktu dan tanggal Jakarta:</span>
+            <time class="clock__time" id="clock-time">--:--:--</time>
+            <span class="clock__zone">WIB</span>
+            <time class="clock__date" id="clock-date">--</time>
+          </p>
+          <p class="status">
+            <span class="status__dot" aria-hidden="true"></span>
+            <span data-i18n="status.available">Siap menerima proyek</span>
+          </p>
+        </div>
+      </div>
+
+      <button class="lang" id="lang-toggle" type="button" aria-label="Ganti bahasa ke English" data-i18n-attr="aria-label:lang.label">
+        <span class="lang__opt" data-lang-opt="id" aria-hidden="true">ID</span>
+        <span class="lang__sep" aria-hidden="true">/</span>
+        <span class="lang__opt" data-lang-opt="en" aria-hidden="true">EN</span>
+      </button>
+
+      <button class="nav__toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu" data-i18n-attr="aria-label:nav.menu">
+        <span class="nav__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ============ PULL-CORD LAMP (theme toggle) ============
+       Sits outside the header on purpose: backdrop-filter on the header would trap position:fixed children. -->
+  <div class="lamp" id="lamp">
+    <svg class="lamp__svg" viewBox="0 0 120 260" width="120" height="260" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="lamp-cone-fade" x1="0" y1="0" x2="0" y2="1">
+          <stop class="lamp__cone-top" offset="0"/>
+          <stop class="lamp__cone-bottom" offset="1"/>
+        </linearGradient>
+        <radialGradient id="lamp-halo-fade">
+          <stop class="lamp__halo-core" offset="0"/>
+          <stop class="lamp__halo-edge" offset="1"/>
+        </radialGradient>
+      </defs>
+
+      <!-- Light cone, visible only when the lamp is on (light theme). -->
+      <path class="lamp__cone" d="M44 104 L-70 640 L190 640 L76 104 Z" fill="url(#lamp-cone-fade)"/>
+
+      <g class="lamp__swing" id="lamp-swing">
+        <line class="lamp__cable" x1="60" y1="0" x2="60" y2="36"/>
+        <circle class="lamp__cap" cx="60" cy="36" r="4"/>
+        <path class="lamp__shade" d="M18 94 C18 62 36 38 60 38 C84 38 102 62 102 94 Z"/>
+        <rect class="lamp__rim" x="14" y="92" width="92" height="7" rx="3.5"/>
+        <circle class="lamp__halo" cx="60" cy="106" r="34" fill="url(#lamp-halo-fade)"/>
+        <circle class="lamp__bulb" cx="60" cy="106" r="8"/>
+      </g>
+
+      <!-- Beaded pull string. JS moves y2 (and the knob) while dragging. -->
+      <line class="lamp__string" id="lamp-string" x1="92" y1="97" x2="92" y2="212"/>
+    </svg>
+
+        <button class="lamp__knob" id="lamp-knob" type="button" role="switch" aria-checked="false" aria-label="Ganti tema terang dan gelap" aria-describedby="lamp-hint" data-i18n-attr="aria-label:lamp.label">
+      <span class="lamp__knob-dot" aria-hidden="true"></span>
+    </button>
+    <span class="lamp__hint" id="lamp-hint" role="tooltip" data-i18n="lamp.hint">Tarik tali untuk ganti tema</span>
+  </div>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ============ 1. HERO ============ -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <span class="hero__pool" aria-hidden="true"></span>
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <h1 class="hero__title" id="hero-title" tabindex="-1" data-intro="1" data-i18n="hero.title">Halo, saya Nahrul.</h1>
+
+          <div class="hero__line" data-intro="2">
+            <span class="hero__iam" data-i18n="hero.iam">Saya seorang</span>
+
+            <!-- Calendar-style role card. Four layers form the fold: next top, current bottom, folding flap front and back. -->
+            <div class="role" id="role-card" role="group" aria-label="Peran saya" data-i18n-attr="aria-label:role.region">
+              <span class="role__rings" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+
+              <button class="role__flip" id="role-flip" type="button">
+                <span class="sr-only" data-role-sr>Web Developer</span>
+                <span class="sr-only" data-i18n="role.next">Tekan untuk peran berikutnya</span>
+                <span class="role__stage" aria-hidden="true">
+                  <span class="role__panel role__panel--top"><span class="role__text" data-role-next>UI/UX Designer</span></span>
+                  <span class="role__panel role__panel--bottom"><span class="role__text" data-role-current>Web Developer</span></span>
+                  <span class="role__flap role__flap--front"><span class="role__text" data-role-current>Web Developer</span></span>
+                  <span class="role__flap role__flap--back"><span class="role__text" data-role-next>UI/UX Designer</span></span>
+                </span>
+              </button>
+
+              <span class="role__counter" id="role-counter" aria-hidden="true">01/04</span>
+
+              <button class="role__toggle" id="role-toggle" type="button" aria-pressed="false">
+                <span data-i18n="role.pause">Jeda</span>
+              </button>
+
+              <ul class="sr-only">
+                <li>Web Developer</li>
+                <li>UI/UX Designer</li>
+                <li>Graphic Designer</li>
+                <li>Photographer</li>
+              </ul>
+              <p class="sr-only" id="role-live" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="hero__actions" data-intro="3">
+            <a class="btn btn--primary" href="https://wa.me/6285604955994" target="_blank" rel="noopener noreferrer" data-i18n-attr="aria-label:hero.cta.start.label" aria-label="Mulai proyek, buka WhatsApp di tab baru">
+              <span data-i18n="hero.cta.start">Mulai proyek</span>
+            </a>
+            <a class="btn btn--ghost" href="#story">
+              <span data-i18n="hero.cta.story">Lihat cerita saya</span>
+            </a>
+          </div>
+        </div>
+
+      <div class="hero__photo" data-intro="4">
+                  <button class="photo" id="photo-toggle" type="button" aria-pressed="false" aria-label="Foto profil, tekan untuk efek monokrom" data-i18n-attr="aria-label:hero.photo.label">
+            <span class="photo__art">
+              <!-- LCP image: no lazy loading. Size is fixed to avoid layout shift. -->
+              <img class="photo__img" src="assets/img/profile-cutout.png" width="945" height="1181" fetchpriority="high" decoding="async" alt="Potret Nahrul Mubarok mengenakan seragam pencak silat hitam dan masker hitam" data-i18n-attr="alt:hero.photo.alt">
+              <!-- Monochrome copy, revealed only around the pointer. Decorative. -->
+              <img class="photo__mono" src="assets/img/profile-cutout.png" width="945" height="1181" decoding="async" alt="" aria-hidden="true">
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. ABOUT ============ -->
+    <section class="about" id="about" aria-labelledby="about-title">
+            <div class="about__grid" data-reveal>
+        <div class="about__main">
+          <h2 class="about__title" id="about-title" tabindex="-1" data-i18n="about.title">Tentang</h2>
+          <p class="about__lead" data-i18n="about.lead">Saya mahasiswa Teknik Informatika di UNISBA Blitar.</p>
+          <p class="about__body" data-i18n="about.body">Sebelumnya saya belajar Desain Komunikasi Visual (DKV) di SMK, jadi saya terbiasa memadukan kode dan karya visual. Saya aktif berorganisasi, menyukai teknologi, dan senang belajar hal baru.</p>
+        </div>
+
+        <ul class="about__cards">
+          <li class="about__card">
+            <span class="about__card-label" data-i18n="about.study.label">Kuliah</span>
+            <span class="about__card-line" data-i18n="about.study.line">Teknik Informatika, UNISBA Blitar, semester 3</span>
+          </li>
+          <li class="about__card">
+            <span class="about__card-label" data-i18n="about.school.label">Sekolah</span>
+            <span class="about__card-line" data-i18n="about.school.line">DKV, SMKI Sunan Kalijaga Ngunut, 2022-2025</span>
+          </li>
+          <li class="about__card">
+            <span class="about__card-label" data-i18n="about.orgs.label">Organisasi</span>
+            <span class="about__card-line" data-i18n="about.orgs.line">HIMAPRODI (Sekretaris), GMNI (Kabid Organisasi)</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 3. SKILLS ============ -->
+          <div class="skills__wrap">
+        <h2 class="skills__title" id="skills-title" tabindex="-1" data-i18n="skills.title">Keahlian</h2>
+
+        <div class="skills__keys" data-reveal>
+          <div class="skills__set">
+            <h3 class="skills__heading" data-i18n="skills.code">Kode</h3>
+            <ul class="keys">
+              <li class="key">HTML</li>
+              <li class="key">CSS</li>
+              <li class="key">JavaScript</li>
+              <li class="key">PHP</li>
+              <li class="key">C++</li>
+              <li class="skills__row">
+                <span class="key key--space">Vibe coding</span>
+                <span class="skills__note" data-i18n="skills.vibe.note">untuk kebutuhan di luar daftar ini</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="skills__set">
+            <h3 class="skills__heading" data-i18n="skills.design">Alat desain</h3>
+            <ul class="keys">
+              <li class="key key--gold">CorelDRAW</li>
+              <li class="key key--gold">Canva</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+          <div class="skills__group">
+            <h3 class="skills__heading" data-i18n="skills.design">Alat desain</h3>
+            <ul class="skills__list">
+              <li>CorelDRAW</li>
+              <li>Canva</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. SERVICES ============ -->
+    <section class="services" id="services" aria-labelledby="services-title">
+      <div class="services__inner">
+        <h2 class="services__title" id="services-title" tabindex="-1" data-i18n="services.title">Keajaiban terjadi di balik pintu</h2>
+        <p class="services__hint" data-i18n="services.hint">Arahkan kursor, fokuskan, atau ketuk sebuah pintu untuk membukanya.</p>
+
+        <ul class="doors" data-reveal>
+          <li class="door door--blue" data-service="web">
+            <div class="door__frame">
+              <button class="door__leaf" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="svc-panel">
+                <span class="door__plate" data-i18n="services.web.title">Website Development</span>
+                <span class="door__knob" aria-hidden="true"></span>
+              </button>
+            </div>
+          </li>
+
+          <li class="door door--violet" data-service="uiux">
+            <div class="door__frame">
+              <button class="door__leaf" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="svc-panel">
+                <span class="door__plate" data-i18n="services.uiux.title">UI/UX Design</span>
+                <span class="door__knob" aria-hidden="true"></span>
+              </button>
+            </div>
+          </li>
+
+          <li class="door door--green" data-service="graphic">
+            <div class="door__frame">
+              <button class="door__leaf" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="svc-panel">
+                <span class="door__plate" data-i18n="services.graphic.title">Graphic Design</span>
+                <span class="door__knob" aria-hidden="true"></span>
+              </button>
+            </div>
+          </li>
+
+          <li class="door door--orange" data-service="photo">
+            <div class="door__frame">
+              <button class="door__leaf" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="svc-panel">
+                <span class="door__plate" data-i18n="services.photo.title">Photography</span>
+                <span class="door__knob" aria-hidden="true"></span>
+              </button>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 5. STORY ============
+         Years and periods are NOT written here. js/timeline.js owns them and fills the
+         [data-year-slot] and [data-period-slot] elements by data-entry id. -->
+    <section class="story" id="story" aria-labelledby="story-title">
+      <div class="story__inner">
+        <div class="story__aside">
+          <h2 class="story__title" id="story-title" tabindex="-1" data-i18n="story.title">Cerita saya</h2>
+
+          <div class="story__readout" aria-hidden="true">
+            <div class="odo" id="story-odo">2022-2025</div>
+            <p class="story__period" id="story-period"></p>
+            <div class="story__meter">
+              <span class="story__count" id="story-count">01/07</span>
+              <span class="story__bar"><span class="story__fill" id="story-fill"></span></span>
+            </div>
+          </div>
+        </div>
+
+        <ol class="timeline" id="timeline">
+          <li class="entry" data-entry="smki">
+            <span class="entry__node" aria-hidden="true"></span>
+            <p class="entry__when"><span class="entry__year" data-year-slot></span> <span class="entry__period" data-period-slot></span></p>
+            <h3 class="entry__title">SMKI Sunan Kalijaga Ngunut</h3>
+           <p class="entry__role" data-i18n="story.smki.role">Desain Komunikasi Visual (DKV)</p>
+            <p class="entry__desc" data-i18n="story.smki.desc">Saya menempuh pendidikan SMK di SMKI Sunan Kalijaga Ngunut dan tekun di bidang editing, desain, dan fotografi.</p>
+          </li>
+
+          <li class="entry" data-entry="kunir">
+            <span class="entry__node" aria-hidden="true"></span>
+            <p class="entry__when"><span class="entry__year" data-year-slot></span> <span class="entry__period" data-period-slot></span></p>
+            <h3 class="entry__title" data-i18n="story.kunir.title">Magang di KUNIR PUTIH</h3>
+            <p class="entry__role" data-i18n="story.kunir.role">Desainer dan pisah warna sablon plastisol</p>
+            <p class="entry__desc" data-i18n="story.kunir.desc">Saya magang sebagai desainer dan penyablon. Saya membuat desain hingga siap dijual, memecah warna untuk sablon plastisol, membuat stiker, serta menjalankan open PO kaos dengan omzet yang cukup baik.</p>
+          </li>
+
+          <li class="entry" data-entry="pecel">
+            <span class="entry__node" aria-hidden="true"></span>
+            <p class="entry__when"><span class="entry__year" data-year-slot></span> <span class="entry__period" data-period-slot></span></p>
+            <h3 class="entry__title" data-i18n="story.pecel.title">Proyek kampus: Nasi Pecel</h3>
+            <p class="entry__role" data-i18n="story.pecel.role">Website statis untuk UMKM</p>
+            <p class="entry__desc" data-i18n="story.pecel.desc">Saya membuat website statis untuk UMKM nasi pecel khas Blitar. Isinya informasi tentang nasi pecel, bahan, cara pembuatan, dan cara pemesanan.</p>
+          </li>
+
+          <li class="entry" data-entry="tokohp">
+            <span class="entry__node" aria-hidden="true"></span>
+            <p class="entry__when"><span class="entry__year" data-year-slot></span> <span class="entry__period" data-period-slot></span></p>
+            <h3 class="entry__title" data-i18n="story.tokohp.title">Proyek kampus: toko HP</h3>
+            <p class="entry__role" data-i18n="story.tokohp.role">Sistem manajemen toko HP yang dinamis, dengan fitur ADB</p>
+            <p class="entry__desc" data-i18n="story.tokohp.desc">Saya membuat website full stack berupa aplikasi kasir dengan fitur lengkap: dashboard, POS atau kasir, pencatatan, dan form diagnostik. Yang paling membedakannya adalah fitur ADB.</p>
+          </li>
+
+          <li class="entry" data-entry="himaprodi">
+            <span class="entry__node" aria-hidden="true"></span>
+            <p class="entry__when"><span class="entry__year" data-year-slot></span> <span class="entry__period" data-period-slot></span></p>
+            <h3 class="entry__title">HIMAPRODI</h3>
+            <p class="entry__role" data-i18n="story.himaprodi.role">Sekretaris</p>
+            <p class="entry__desc" data-i18n="story.himaprodi.desc">Saya menjabat sebagai sekretaris di HIMAPRODI Teknik Informatika.</p>
+          </li>
+
+          <li class="entry" data-entry="gmni">
+            <span class="entry__node" aria-hidden="true"></span>
+            <p class="entry__when"><span class="entry__year" data-year-slot></span> <span class="entry__period" data-period-slot></span></p>
+            <h3 class="entry__title">GMNI</h3>
+            <p class="entry__role" data-i18n="story.gmni.role">Kepala Departemen Organisasi, DPK T2P2</p>
+            <p class="entry__desc" data-i18n="story.gmni.desc">Saya menjabat sebagai Kepala Departemen Organisasi di GMNI, Dewan Pimpinan Komisariat (DPK) T2P2.</p>
+          </li>
+
+          <li class="entry" data-entry="unisba">
+            <span class="entry__node" aria-hidden="true"></span>
+            <p class="entry__when"><span class="entry__year" data-year-slot></span> <span class="entry__period" data-period-slot></span></p>
+            <h3 class="entry__title">UNISBA Blitar</h3>
+            <p class="entry__role" data-i18n="story.unisba.role">Teknik Informatika, semester 3</p>
+            <p class="entry__desc" data-i18n="story.unisba.desc">Mahasiswa aktif Teknik Informatika di UNISBA Blitar.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 6. CONTACT ============ -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact__inner">
+        <h2 class="contact__title" id="contact-title" tabindex="-1" data-i18n="contact.title">Mari bekerja sama.</h2>
+
+        <div class="contact__grid" data-reveal>
+                    <div class="card-wrap card-wrap--wa">
+            <a class="card card--wa" href="https://wa.me/6285604955994" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 085604955994, buka di tab baru" data-i18n-attr="aria-label:contact.wa.label">
+              <span class="card__label">WhatsApp</span>
+              <span class="card__value">085604955994</span>
+              <span class="card__hint" data-i18n="contact.wa.hint">Chat langsung untuk memulai proyek.</span>
+            </a>
+            <button class="copy" type="button" data-copy="phone" aria-label="Salin nomor telepon" data-i18n-attr="aria-label:copy.phone.label">
+              <span data-i18n="copy.label">Salin</span>
+            </button>
+          </div>
+
+          <div class="card-wrap">
+            <a class="card" href="mailto:nahrulmubarok14@gmail.com" aria-label="Email nahrulmubarok14@gmail.com" data-i18n-attr="aria-label:contact.email.label">
+              <span class="card__label">Email</span>
+              <span class="card__value">nahrulmubarok14@gmail.com</span>
+            </a>
+            <button class="copy" type="button" data-copy="email" aria-label="Salin alamat email" data-i18n-attr="aria-label:copy.email.label">
+              <span data-i18n="copy.label">Salin</span>
+            </button>
+          </div>
+
+          <a class="card" href="https://instagram.com/arrruloo" target="_blank" rel="noopener noreferrer" aria-label="Instagram @arrruloo, buka di tab baru" data-i18n-attr="aria-label:contact.ig.label">
+            <span class="card__label">Instagram</span>
+            <span class="card__value">@arrruloo</span>
+          </a>
+        </div>
+
+                <p class="sr-only" id="copy-live" role="status" aria-live="polite"></p>
+        <div class="contact__cv">
+          <!-- To enable: remove disabled and aria-disabled, then swap this button for
+               <a class="btn btn--ghost" href="assets/cv/CV-Nahrul-Mubarok.pdf" download>. -->
+          <span class="cv-wrap" title="Segera hadir" data-i18n-attr="title:cv.soon">
+            <button class="btn btn--ghost" id="cv-button" type="button" disabled aria-disabled="true" aria-describedby="cv-note">
+              <span data-i18n="cv.label">Unduh CV</span>
+            </button>
+          </span>
+          <span class="contact__cv-note" id="cv-note" data-i18n="cv.soon">Segera hadir</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p class="site-footer__copy">© 2026 Nahrul Mubarok (arrruloo)</p>
+      <ul class="site-footer__links" data-i18n-attr="aria-label:footer.links" aria-label="Tautan kontak">
+        <li><a href="mailto:nahrulmubarok14@gmail.com">Email</a></li>
+        <li><a href="https://wa.me/6285604955994" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+        <li><a href="https://instagram.com/arrruloo" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- ============ SERVICE POP UP ============
+       Filled by js/doors.js. Lives outside main, header, lamp and footer so those can be made inert while it is engaged. -->
+    <div class="svc" id="svc" hidden>
+    <div class="svc__backdrop" id="svc-backdrop"></div>
+    <div class="svc__panel" id="svc-panel" role="dialog" aria-modal="true" aria-labelledby="svc-title">
+      <div class="svc__stage" aria-hidden="true">
+        <div class="svc-door door--blue" id="svc-door">
+          <div class="svc-door__frame">
+            <div class="svc-door__inside"></div>
+            <div class="svc-door__leaf">
+              <span class="door__plate" id="svc-plate"></span>
+              <span class="door__knob"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="svc__body">
+        <h2 class="svc__title" id="svc-title"></h2>
+        <p class="svc__desc" id="svc-desc"></p>
+        <div class="svc__groups" id="svc-groups"></div>
+        <p class="svc__status" data-i18n="modal.work.soon">Karya: segera hadir</p>
+        <div class="svc__actions">
+          <a class="btn btn--primary" id="svc-wa" href="https://wa.me/6285604955994" target="_blank" rel="noopener noreferrer" aria-label="Hubungi lewat WhatsApp, buka di tab baru" data-i18n-attr="aria-label:modal.wa.label">
+            <span data-i18n="modal.wa">Hubungi lewat WhatsApp</span>
+          </a>
+          <button class="svc__close" id="svc-close" type="button">
+            <span data-i18n="modal.close">Tutup</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+      <div class="svc__body">
+        <h2 class="svc__title" id="svc-title"></h2>
+        <p class="svc__desc" id="svc-desc"></p>
+        <div class="svc__groups" id="svc-groups"></div>
+        <div class="svc__actions">
+          <a class="btn btn--primary" id="svc-wa" href="https://wa.me/6285604955994" target="_blank" rel="noopener noreferrer" aria-label="Hubungi lewat WhatsApp, buka di tab baru" data-i18n-attr="aria-label:modal.wa.label">
+            <span data-i18n="modal.wa">Hubungi lewat WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
+      <button class="btn btn--ghost svc__close" id="svc-close" type="button">
+        <span data-i18n="modal.close">Tutup</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Defer keeps source order. i18n-data must load before i18n. -->
+  <script src="js/i18n-data.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/clock.js" defer></script>
+  <script src="js/theme-cord.js" defer></script>
+  <script src="js/role-card.js" defer></script>
+  <script src="js/doors.js" defer></script>
+  <script src="js/timeline.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

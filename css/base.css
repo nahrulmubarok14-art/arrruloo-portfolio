@@ -1,0 +1,240 @@
+/* Color tokens are registered so html can cross-fade them over 500ms when the theme flips. */
+@property --surface { syntax: '<color>'; inherits: true; initial-value: #0B0B0F; }
+@property --surface-2 { syntax: '<color>'; inherits: true; initial-value: #14141A; }
+@property --surface-3 { syntax: '<color>'; inherits: true; initial-value: #1E1E26; }
+@property --text { syntax: '<color>'; inherits: true; initial-value: #F2F2F5; }
+@property --muted { syntax: '<color>'; inherits: true; initial-value: #9A9AA6; }
+@property --outline { syntax: '<color>'; inherits: true; initial-value: #2A2A35; }
+@property --outline-soft { syntax: '<color>'; inherits: true; initial-value: #1F1F28; }
+@property --gold-text { syntax: '<color>'; inherits: true; initial-value: #E8B64C; }
+@property --door-blue { syntax: '<color>'; inherits: true; initial-value: #132242; }
+@property --door-violet { syntax: '<color>'; inherits: true; initial-value: #251742; }
+@property --door-green { syntax: '<color>'; inherits: true; initial-value: #113024; }
+@property --door-orange { syntax: '<color>'; inherits: true; initial-value: #3A2010; }
+@property --door-lit { syntax: '<color>'; inherits: true; initial-value: #1E1E26; }
+@property --lamp-shade { syntax: '<color>'; inherits: true; initial-value: #2A2A35; }
+@property --lamp-rim { syntax: '<color>'; inherits: true; initial-value: #3A3A46; }
+@property --lamp-bulb { syntax: '<color>'; inherits: true; initial-value: #3A3A46; }
+@property --lamp-metal { syntax: '<color>'; inherits: true; initial-value: #5A5A66; }
+
+:root {
+  /* Dark theme (default) */
+  --surface: #0B0B0F;
+  --surface-2: #14141A;
+  --surface-3: #1E1E26;
+  --text: #F2F2F5;
+  --muted: #9A9AA6;
+  --outline: #2A2A35;
+  --outline-soft: #1F1F28;
+  --gold-text: #E8B64C;
+  --door-blue: #132242;
+  --door-violet: #251742;
+  --door-green: #113024;
+  --door-orange: #3A2010;
+  --door-lit: #1E1E26;
+  --lamp-shade: #2A2A35;
+  --lamp-rim: #3A3A46;
+  --lamp-bulb: #3A3A46;
+  --lamp-metal: #5A5A66;
+
+  /* Constant in both themes */
+  --gold: #E8B64C;
+  --on-gold: #261900;
+  --available: #34D399;
+
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
+
+  --fs-display-xl: clamp(2rem, 1.1rem + 4vw, 4.5rem);
+  --fs-display-lg: clamp(1.875rem, 1rem + 3.2vw, 3.5rem);
+  --fs-display-md: clamp(1.75rem, 1.1rem + 2vw, 2.75rem);
+  --fs-headline-lg: clamp(1.625rem, 1.2rem + 1.3vw, 2.25rem);
+  --fs-headline-md: 1.5rem;
+  --fs-headline-sm: 1.25rem;
+  --fs-body-lg: 1.125rem;
+  --fs-body: 1rem;
+  --fs-body-sm: 0.875rem;
+  --fs-label-lg: 0.9375rem;
+  --fs-label-md: 0.8125rem;
+  --fs-mono-sm: 0.75rem;
+
+  --r-sm: 8px;
+  --r-md: 16px;
+  --r-xl: 24px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --container: 1200px;
+  --gutter: 20px;
+  --section-y: clamp(64px, 8vw, 112px);
+  --header-h: 72px;
+  --lamp-w: 84px;
+  --lamp-reserve: 92px;
+
+  color-scheme: dark;
+
+  /* Ruang Lampu: dark palette overrides (later lines win) */
+  --surface: #0E0F13;
+  --surface-band: #14151B;
+  --surface-footer: #0A0B0E;
+  --text: #F4EFE6;
+  --muted: #B7B1A6;
+  --outline: #2A2B33;
+  --outline-strong: #3A3B45;
+  --gold: #E3B04C;
+  --gold-light: #F4C86A;
+  --gold-text: #F4C86A;
+  --on-gold: #2B1D05;
+  --logo-filter: invert(1) brightness(0.96);
+  --arch-top: #34353F;
+  --arch-bottom: #17181E;
+  --arch-line: #3F404B;
+  --fs-hero: clamp(2.5rem, 0.5rem + 6vw, 6rem);
+    --door-blue: #2F5597;
+  --door-violet: #5E3D91;
+  --door-green: #1F6B4F;
+  --door-orange: #8A4A22;
+}
+
+
+html[data-theme="light"] {
+  --surface: #F5F0E6;
+  --surface-2: #FFFFFF;
+  --surface-3: #ECE5D6;
+  --text: #17171C;
+  --muted: #5B5B66;
+  --outline: #D8D0BF;
+  --outline-soft: #E6DFCF;
+  --gold-text: #8A5F00;
+  --door-blue: #B9CBEE;
+  --door-violet: #CFC0EE;
+  --door-green: #B5DEC9;
+  --door-orange: #F0CDAE;
+  --door-lit: #FFFFFF;
+  --lamp-shade: #5B4A2A;
+  --lamp-rim: #8A5F00;
+  --lamp-bulb: #FFE9A8;
+  --lamp-metal: #5B5B66;
+  color-scheme: light;
+    /* Ruang Lampu: extra tokens for the light theme */
+  --outline-strong: #D8D0BF;
+  --logo-filter: none;
+  --arch-top: #E9E2D4;
+  --arch-bottom: #D9D1C0;
+  --arch-line: #CFC7B6;
+}
+
+@media (min-width: 768px) {
+  :root { --gutter: 32px; --lamp-w: 120px; --lamp-reserve: 124px; }
+}
+
+/* Colors cross-fade through the registered tokens. */
+html {
+  transition:
+    --surface 500ms ease, --surface-2 500ms ease, --surface-3 500ms ease,
+    --text 500ms ease, --muted 500ms ease, --outline 500ms ease, --outline-soft 500ms ease,
+    --gold-text 500ms ease, --door-blue 500ms ease, --door-violet 500ms ease,
+    --door-green 500ms ease, --door-orange 500ms ease, --door-lit 500ms ease,
+    --lamp-shade 500ms ease, --lamp-rim 500ms ease, --lamp-bulb 500ms ease, --lamp-metal 500ms ease;
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable; /* no layout shift when the pop up locks scrolling */
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  -webkit-text-size-adjust: 100%;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+::selection { background: var(--gold); color: var(--on-gold); }
+
+/* One cursor rule for every control. */
+a[href], button:enabled, [role="switch"]:enabled { cursor: pointer; }
+button:disabled, [aria-disabled="true"] { cursor: not-allowed; }
+
+:focus-visible {
+  outline: 2px solid var(--gold-text);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px; top: -64px;
+  z-index: 100;
+  padding: 12px 20px;
+  background: var(--gold);
+  color: var(--on-gold);
+  font-weight: 600;
+  border-radius: var(--r-sm);
+}
+.skip-link:focus { top: 12px; }
+
+/* Static paper grain, very low opacity. Never animated. */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* One-time page entrance for the hero. */
+@keyframes intro-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+[data-intro] { animation: intro-in 600ms var(--ease-out) both; }
+[data-intro="1"] { animation-delay: 80ms; }
+[data-intro="2"] { animation-delay: 200ms; }
+[data-intro="3"] { animation-delay: 320ms; }
+[data-intro="4"] { animation-delay: 440ms; }
+
+/* Section reveal, once per section container. Hidden only when JS is running. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
+}
+.js [data-reveal].is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; transition: none; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  [data-intro], .js [data-reveal] { opacity: 1 !important; transform: none !important; }
+}
