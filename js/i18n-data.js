@@ -32,8 +32,7 @@ window.I18N = {
 
     "role.region": "Peran saya",
     "role.next": "Tekan untuk peran berikutnya",
-    "role.pause": "Jeda",
-    "role.play": "Putar",
+    
 
     "about.title": "Tentang",
         "about.lead": "Saya mahasiswa Teknik Informatika di UNISBA Blitar.",
@@ -145,9 +144,7 @@ window.I18N = {
 
     "role.region": "My roles",
     "role.next": "Press for the next role",
-    "role.pause": "Pause",
-    "role.play": "Play",
-
+    
     "about.title": "About",
         "about.lead": "I am an Informatics Engineering student at UNISBA Blitar.",
     "about.body": "Before that I studied Visual Communication Design (DKV) at vocational school, so I am used to combining code and visual work. I am active in organizations, I like technology, and I enjoy learning new things.",

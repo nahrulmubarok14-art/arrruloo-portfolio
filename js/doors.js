@@ -50,7 +50,7 @@
              BACKDROP_CLICK, CLOSE, ESC, TIMER_INTENT, TIMER_LEAVE
      returns { state, effects }. Merely focusing a door is not an event, so tabbing onto a door never opens it. */
   var INTENT_MS = 120;      // hover intent before opening
-  var LEAVE_DOOR_MS = 500;  // time to reach the pop up after leaving the door
+  var LEAVE_DOOR_MS = 150;  // grace after leaving the door, so a grazed edge does not flicker
   var LEAVE_PANEL_MS = 250; // grace after leaving the pop up
 
   function initialState() {
@@ -78,8 +78,14 @@
         } else if (open && !s.sticky && !s.entered && ev.door === s.door) {
           // Pointer came back to the same door before the leave timer ran out.
           fx.push({ type: 'cancelTimer', name: 'leave' });
+        } else if (open && !s.sticky && ev.door !== s.door) {
+          // Hover moved straight to another door: close this peek and look at the new one.
+          n = { phase: 'intent', door: ev.door, sticky: false, entered: false, inside: false };
+          fx.push({ type: 'cancelTimer', name: 'leave' });
+          fx.push({ type: 'close', focusReturn: false });
+          fx.push({ type: 'startTimer', name: 'intent', ms: INTENT_MS });
         }
-        // Any other door is ignored while a pop up is open.
+        // While a pop up is sticky, other doors are ignored.
         break;
 
       case 'DOOR_LEAVE':

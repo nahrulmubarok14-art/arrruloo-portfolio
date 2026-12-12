@@ -316,19 +316,7 @@ html[data-theme="light"] .lamp__cone, html[data-theme="light"] .lamp__halo { opa
 .role.is-flipping .role__flap--back { animation: flap-back 175ms ease-out 175ms both; }
 
 .role__counter { font-family: var(--font-mono); font-size: var(--fs-mono-sm); color: var(--muted); font-variant-numeric: tabular-nums; }
-.role__toggle {
-  justify-self: start;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0 14px;
-  background: transparent;
-  border: 1px solid var(--outline);
-  border-radius: var(--r-sm);
-  font-size: var(--fs-label-md);
-  font-weight: 600;
-}
-.role__toggle[aria-pressed="true"] { border-style: dashed; }
-.role__toggle:active { transform: scale(0.96); }
+
 .role__flip:active .role__stage { transform: scale(0.985); }
 
 /* Flip card as a paper desk calendar. Size stays in em, driven by the font-size of .role__flip. */
@@ -670,6 +658,10 @@ html[data-theme="light"] .svc__label { color: #6E4B00; }
   text-underline-offset: 5px;
 }
 .svc__close:hover { text-decoration-color: var(--gold-text); }
+
+/* Hover peek: the text is only a preview, so it must not catch the pointer. Once the pop up is
+   engaged (click, tap, Enter) the panel takes the pointer again. */
+.svc:not(.is-engaged) .svc__panel { pointer-events: none; }
 
 /* Anchored scene: the door stays where it is and the text opens beside it.
    js/doors.js sets left, top and the door size from the row door. */
